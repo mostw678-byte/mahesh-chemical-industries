@@ -17,13 +17,13 @@ const DEFAULT_CONTENT = {
     seoDescription: 'Indian manufacturer of Quick Lime Powder and Hydrated Lime Powder in Pipar City, Rajasthan. Reliable industrial lime supply across India and global export enquiries welcome.'
   },
   images: {
-    hero: 'https://raw.githubusercontent.com/mostw678-byte/mahesh-chemical-industries/main/assets/mahesh-lime-hero.png',
-    factory: 'https://raw.githubusercontent.com/mostw678-byte/mahesh-chemical-industries/main/assets/mahesh-lime-hero.png'
+    hero: 'https://the-clone-view.lovable.app/assets/hero-lime-plant-vM43iIxw.jpg',
+    factory: 'https://the-clone-view.lovable.app/assets/factory-kiln-BkgM90Kz.jpg'
   },
   brochureUrl: '',
   products: [
-    { id: 'quick-lime', name: 'Quick Lime Powder', chemical: 'Calcium Oxide', formula: 'CaO', description: 'A quality-focused lime powder manufactured for industrial and commercial applications where dependable supply and product consistency matter.', image: 'https://raw.githubusercontent.com/mostw678-byte/mahesh-chemical-industries/main/assets/mahesh-lime-hero.png', applications: 'Suitable for a wide range of industrial and commercial applications, with product requirements varying according to the end use.', packaging: 'Packaging according to buyer requirements.' },
-    { id: 'hydrated-lime', name: 'Hydrated Lime Powder', chemical: 'Calcium Hydroxide', formula: 'Ca(OH)₂', description: 'Hydrated Lime Powder produced from our own Quick Lime for industrial and commercial applications that call for a reliable lime product.', image: 'https://raw.githubusercontent.com/mostw678-byte/mahesh-chemical-industries/main/assets/mahesh-lime-hero.png', applications: 'Suitable for a wide range of industrial and commercial applications, with product requirements varying according to the end use.', packaging: 'Packaging according to buyer requirements.' }
+    { id: 'quick-lime', name: 'Quick Lime Powder', chemical: 'Calcium Oxide', formula: 'CaO', description: 'A quality-focused lime powder manufactured for industrial and commercial applications where dependable supply and product consistency matter.', image: 'https://the-clone-view.lovable.app/assets/product-quick-lime-DhsWAZmd.jpg', applications: 'Suitable for a wide range of industrial and commercial applications, with product requirements varying according to the end use.', packaging: 'Packaging according to buyer requirements.' },
+    { id: 'hydrated-lime', name: 'Hydrated Lime Powder', chemical: 'Calcium Hydroxide', formula: 'Ca(OH)₂', description: 'Hydrated Lime Powder produced from our own Quick Lime for industrial and commercial applications that call for a reliable lime product.', image: 'https://the-clone-view.lovable.app/assets/product-hydrated-lime-Ci51PHiy.jpg', applications: 'Suitable for a wide range of industrial and commercial applications, with product requirements varying according to the end use.', packaging: 'Packaging according to buyer requirements.' }
   ],
   applications: ['Industrial processing', 'Commercial applications', 'Requirement-led supply'],
   faqs: [
@@ -42,7 +42,7 @@ const DEFAULT_CONTENT = {
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const json = (value, init = {}) => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json; charset=UTF-8', 'cache-control': 'no-store', ...init.headers }, ...init });
-const baseHeaders = { 'content-type': 'text/html; charset=UTF-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'strict-origin-when-cross-origin', 'permissions-policy': 'camera=(), microphone=(), geolocation=()', 'content-security-policy': "default-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" };
+const baseHeaders = { 'content-type': 'text/html; charset=UTF-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'strict-origin-when-cross-origin', 'permissions-policy': 'camera=(), microphone=(), geolocation=()', 'content-security-policy': "default-src 'self'; img-src 'self' data: https://the-clone-view.lovable.app; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" };
 
 function cloneDefault() { return structuredClone(DEFAULT_CONTENT); }
 function makeId(prefix = 'item') { return `${prefix}-${crypto.randomUUID().slice(0, 8)}`; }
