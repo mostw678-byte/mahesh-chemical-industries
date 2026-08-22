@@ -96,14 +96,16 @@ export default {
         if (typeof name !== 'string' || typeof data !== 'string' || data.length > 6_700_000) throw new Error('Please choose a file smaller than 5 MB.');
         const safeName = name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'upload';
         const key = `uploads/${Date.now()}-${safeName}`;
-        await env.MEDIA.put(key, dataFromBase64(data), { httpMetadata: { contentType: typeof contentType === 'string' ? contentType : 'application/octet-stream' } });
+        await env.CMS.put(`media:${key}`, dataFromBase64(data).buffer);
+        await env.CMS.put(`media-meta:${key}`, JSON.stringify({ contentType: typeof contentType === 'string' ? contentType : 'application/octet-stream' }));
         return json({ ok: true, url: `/media/${key}` });
       } catch (error) { return json({ error: error.message || 'Upload failed.' }, { status: 400 }); }
     }
     if (pathname.startsWith('/media/') && request.method === 'GET') {
       const key = pathname.slice('/media/'.length); if (!isSafeKey(key)) return new Response('Not found', { status: 404 });
-      const object = await env.MEDIA.get(key); if (!object) return new Response('Not found', { status: 404 });
-      const headers = new Headers({ 'cache-control': 'public, max-age=604800', 'x-content-type-options': 'nosniff' }); object.writeHttpMetadata(headers); headers.set('etag', object.httpEtag); return new Response(object.body, { headers });
+      const media = await env.CMS.get(`media:${key}`, 'arrayBuffer'); if (!media) return new Response('Not found', { status: 404 });
+      const metadata = await env.CMS.get(`media-meta:${key}`, 'json') || {};
+      return new Response(media, { headers: { 'cache-control': 'public, max-age=604800', 'content-type': metadata.contentType || 'application/octet-stream', 'x-content-type-options': 'nosniff' } });
     }
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
     return new Response(SITE_HTML, { headers: baseHeaders });
