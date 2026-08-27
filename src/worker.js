@@ -115,7 +115,7 @@ export default {
 const SITE_HTML = String.raw`<!doctype html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="fkhpv-HhGslnRUO3Gdyb2D0bFkz6IYb_Q0Iy8YFRxvQ" />
+<meta name="google-site-verification" content="fkhpv-HhGslnRUO3Gdyb2D0bFkz6IYb_Q0Iy8YFRxvQ" />
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Indian manufacturer of Quick Lime Powder and Hydrated Lime Powder.">
   <title>Mahesh Chemical Industries | Quick Lime & Hydrated Lime Manufacturer</title>
